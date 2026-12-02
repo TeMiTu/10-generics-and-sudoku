@@ -30,7 +30,10 @@ import java.util.Random;
  * root of the project and you can move it to the correct directory once you are
  * ready to work on it.
  */
+
+
 public class Randomizer<Type> {
+
 
     /**
      * This method returns a random element from the given list.
@@ -38,10 +41,10 @@ public class Randomizer<Type> {
      * @param list a non-empty list
      * @return a random element from the list
      */
-    public String getRandom(List<String> list) {
+    public Type getRandom(List<Type> list) {
         Random arpa = new Random();
         int arvottu = arpa.nextInt(list.size());
-        String palautus = list.get(arvottu);
+        Type palautus = list.get(arvottu);
         
         
         // you can assume that the given list is not empty
@@ -56,7 +59,7 @@ public class Randomizer<Type> {
      *
      * @param list the list to be shuffled (possibly empty)
      */
-    public void shuffle(List<String> list) {
+    public void shuffle(List<Type> list) {
         Collections.shuffle(list);
         // TODO: implement this method
     }
@@ -68,8 +71,8 @@ public class Randomizer<Type> {
      * @param list a list of elements (possibly empty)
      * @return a copy of the list with elements in random order
      */
-    public List<String> getShuffled(List<String> list) {
-        List<String> sekoitettu = new ArrayList<>(list);
+    public List<Type> getShuffled(List<Type> list) {
+        List<Type> sekoitettu = new ArrayList<>(list);
         shuffle(sekoitettu);
         // hint: you can potentially use the shuffle method you implemented earlier...
 
@@ -86,13 +89,13 @@ public class Randomizer<Type> {
      * @param sampleSize the size of the sample
      * @return a random sample of the given size from the list
      */
-    public List<String> getRandomSample(List<String> list, int sampleSize) {
-        List<String> kopio = new ArrayList<>(list);
+    public List<Type> getRandomSample(List<Type> list, int sampleSize) {
+        List<Type> kopio = new ArrayList<>(list);
         shuffle(kopio);
-        List<String> nayte = new ArrayList<>();
+        List<Type> nayte = new ArrayList<>();
 
         for(int i = 0; i < sampleSize; i++){
-            String osa = kopio.get(i);
+            Type osa = kopio.get(i);
             nayte.add(osa);
         }
 
